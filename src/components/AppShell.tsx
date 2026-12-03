@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode, type TouchEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   CalendarCheck2,
@@ -31,9 +31,74 @@ const NAV_ITEMS = [
 
 export function AppShell({ displayName, children }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(
+    null
+  );
 
   const isActive = (href: string, exact: boolean) =>
     exact ? pathname === href : pathname.startsWith(href);
+
+  const currentTabIndex = NAV_ITEMS.findIndex(({ href, exact }) =>
+    isActive(href, exact)
+  );
+
+  function shouldIgnoreSwipe(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    if (
+      target.closest(
+        ".leaflet-container, input, textarea, select, [data-no-swipe]"
+      )
+    ) {
+      return true;
+    }
+    let el: HTMLElement | null = target;
+    while (el) {
+      const style = window.getComputedStyle(el);
+      if (
+        (style.overflowX === "auto" || style.overflowX === "scroll") &&
+        el.scrollWidth > el.clientWidth + 4
+      ) {
+        return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function handleTouchStart(e: TouchEvent<HTMLElement>) {
+    if (e.touches.length !== 1) return;
+    if (shouldIgnoreSwipe(e.target)) {
+      touchStartRef.current = null;
+      return;
+    }
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY, time: Date.now() };
+  }
+
+  function handleTouchEnd(e: TouchEvent<HTMLElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || currentTabIndex === -1 || e.changedTouches.length !== 1) {
+      return;
+    }
+
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const elapsed = Date.now() - start.time;
+
+    // Gesto claramente horizontal, rápido e intencional
+    if (elapsed > 650) return;
+    if (Math.abs(dx) < 70) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.6) return;
+
+    if (dx < 0 && currentTabIndex < NAV_ITEMS.length - 1) {
+      router.push(NAV_ITEMS[currentTabIndex + 1].href);
+    } else if (dx > 0 && currentTabIndex > 0) {
+      router.push(NAV_ITEMS[currentTabIndex - 1].href);
+    }
+  }
 
   return (
     <div className="vertice-bg relative min-h-dvh w-full max-w-full overflow-x-hidden text-[#f4f5ef]">
@@ -127,8 +192,12 @@ export function AppShell({ displayName, children }: AppShellProps) {
             </div>
           </header>
 
-          {/* Conteúdo */}
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-36 sm:px-6 lg:px-8 lg:pt-8 lg:pb-24">
+          {/* Conteúdo (com suporte a arrastar lateralmente entre as 5 abas) */}
+          <main
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-36 sm:px-6 lg:px-8 lg:pt-8 lg:pb-24"
+          >
             {children}
           </main>
         </div>
