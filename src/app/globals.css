@@ -30,6 +30,10 @@
   --font-serif: var(--font-cormorant), Georgia, serif;
 }
 
+html {
+  font-size: 16.5px;
+}
+
 html,
 body {
   color-scheme: dark;

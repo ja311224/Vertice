@@ -81,18 +81,18 @@ function renderInlineMarkdown(text: string) {
 function FormattedAiMessage({ text }: { text: string }) {
   const lines = text.split("\n");
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2.5">
       {lines.map((raw, idx) => {
         const line = raw.trim();
         if (!line) return <div key={idx} className="h-1" />;
         if (line === "---") {
-          return <hr key={idx} className="my-2 border-[#b5ceb5]/15" />;
+          return <hr key={idx} className="my-2.5 border-[#b5ceb5]/15" />;
         }
         if (line.startsWith("### ") || line.startsWith("## ")) {
           return (
             <h4
               key={idx}
-              className="pt-1 text-xs font-bold uppercase tracking-wider text-[#d3b77f]"
+              className="pt-1 text-sm font-bold tracking-wide text-[#d3b77f]"
             >
               {line.replace(/^#{2,3}\s+/, "")}
             </h4>
@@ -100,7 +100,7 @@ function FormattedAiMessage({ text }: { text: string }) {
         }
         if (line.startsWith("* ") || line.startsWith("- ")) {
           return (
-            <p key={idx} className="pl-3 relative">
+            <p key={idx} className="pl-3.5 relative">
               <span className="absolute left-0 text-[#d3b77f]">•</span>
               {renderInlineMarkdown(line.slice(2))}
             </p>
@@ -191,12 +191,12 @@ export function VerticeAiDrawer() {
             {/* Topo */}
             <div className="flex items-center justify-between border-b border-[#b5ceb5]/12 px-5 py-4 safe-top">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#d3b77f]" />
+                <Sparkles className="h-5 w-5 text-[#d3b77f]" />
                 <div>
-                  <h2 className="text-sm font-semibold text-[#f4f5ef]">
+                  <h2 className="text-base font-semibold text-[#f4f5ef]">
                     Assistente VÉRTICE IA
                   </h2>
-                  <p className="text-[11px] text-[#829084]">
+                  <p className="text-xs text-[#829084]">
                     Modo ativo: {currentMeta.label}
                   </p>
                 </div>
@@ -224,13 +224,13 @@ export function VerticeAiDrawer() {
             </div>
 
             {/* Seletor de Modo */}
-            <div className="flex gap-1.5 overflow-x-auto border-b border-[#b5ceb5]/10 px-4 py-2.5">
+            <div className="flex gap-2 overflow-x-auto border-b border-[#b5ceb5]/10 px-4 py-3">
               {(Object.keys(MODE_META) as AiMode[]).map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setMode(m)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                     mode === m
                       ? "border border-[#be9d5f]/40 bg-[#087a4a]/30 text-[#d3b77f]"
                       : "bg-white/[0.03] text-[#829084] hover:text-[#f4f5ef]"
@@ -242,23 +242,23 @@ export function VerticeAiDrawer() {
             </div>
 
             {/* Mensagens */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div className="flex-1 space-y-3.5 overflow-y-auto px-4 py-4">
               {messages.length === 0 ? (
                 <div className="space-y-3">
-                  <p className="text-xs leading-relaxed text-[#a9b3aa]">
+                  <p className="text-sm leading-relaxed text-[#a9b3aa]">
                     Pergunte qualquer coisa sobre{" "}
                     <strong className="text-[#f4f5ef]">
                       {currentMeta.label}
                     </strong>{" "}
                     ou toque em uma sugestão abaixo:
                   </p>
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {currentMeta.suggestions.map((sug) => (
                       <button
                         key={sug}
                         type="button"
                         onClick={() => sendPrompt(sug)}
-                        className="block w-full rounded-xl border border-[#b5ceb5]/15 bg-white/[0.025] px-3.5 py-2.5 text-left text-xs text-[#c5d4c5] transition hover:border-[#527d5b]/60 hover:bg-[#087a4a]/15"
+                        className="block w-full rounded-xl border border-[#b5ceb5]/15 bg-white/[0.025] px-4 py-3 text-left text-sm leading-snug text-[#c5d4c5] transition hover:border-[#527d5b]/60 hover:bg-[#087a4a]/15"
                       >
                         {sug}
                       </button>
@@ -269,10 +269,10 @@ export function VerticeAiDrawer() {
                 messages.map((msg, idx) => (
                   <div
                     key={idx}
-                    className={`rounded-2xl px-4 py-3 text-xs leading-relaxed ${
+                    className={`rounded-2xl px-4 py-3.5 text-[15px] leading-[1.7] ${
                       msg.role === "user"
-                        ? "ml-8 bg-[#087a4a]/25 text-[#f4f5ef] border border-[#527d5b]/35 whitespace-pre-wrap"
-                        : "mr-4 bg-[#0f1813] text-[#d9e2d8] border border-[#b5ceb5]/15"
+                        ? "ml-6 bg-[#087a4a]/25 text-[#f4f5ef] border border-[#527d5b]/35 whitespace-pre-wrap"
+                        : "mr-2 bg-[#0f1813] text-[#e5ece4] border border-[#b5ceb5]/15"
                     }`}
                   >
                     {msg.role === "assistant" ? (
@@ -285,8 +285,8 @@ export function VerticeAiDrawer() {
               )}
 
               {loading && (
-                <div className="flex items-center gap-2 text-xs text-[#829084]">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#d3b77f]" />
+                <div className="flex items-center gap-2 text-sm text-[#829084]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#d3b77f]" />
                   Respondendo...
                 </div>
               )}
@@ -303,7 +303,7 @@ export function VerticeAiDrawer() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={currentMeta.placeholder}
-                className="flex-1 rounded-xl border border-[#b5ceb5]/20 bg-[#080d0b] px-3.5 py-2.5 text-xs text-[#f4f5ef] placeholder:text-[#829084]/70 focus:border-[#527d5b] focus:outline-none"
+                className="flex-1 rounded-xl border border-[#b5ceb5]/20 bg-[#080d0b] px-4 py-3 text-sm text-[#f4f5ef] placeholder:text-[#829084]/70 focus:border-[#527d5b] focus:outline-none"
               />
               <button
                 type="submit"
