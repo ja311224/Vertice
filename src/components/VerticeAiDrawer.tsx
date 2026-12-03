@@ -19,9 +19,9 @@ const MODE_META: Record<
     label: "Teologia & Bíblia",
     placeholder: "Pergunte sobre uma passagem, contexto ou tema bíblico...",
     suggestions: [
-      "Explique 2 Timóteo 4:1-8 nos 4 blocos",
-      "Como entender perseverança condicional em Hebreus 12?",
-      "Qual a diferença entre fogo purificador e consumidor?",
+      "Me explique 2 Timóteo 4:1-8 de forma clara",
+      "O que Hebreus 12 ensina sobre perseverar na fé?",
+      "Qual a diferença entre fogo purificador e fogo consumidor?",
     ],
   },
   financas: {
