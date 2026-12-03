@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Loader2, Lock } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { VerticeBackdrop } from "@/components/VerticeBackdrop";
 import { createClient } from "@/lib/supabase/client";
@@ -11,6 +11,7 @@ export default function NovaSenhaPage() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -93,14 +94,26 @@ export default function NovaSenhaPage() {
                   <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#829084]" />
                   <input
                     id="password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Mínimo de 6 caracteres"
-                    className="w-full rounded-lg border border-[#b5ceb5]/20 bg-[#080d0b]/60 py-3 pl-10 pr-4 text-sm text-[#f4f5ef] placeholder:text-[#829084]/70 focus:border-[#527d5b] focus:outline-none"
+                    className="w-full rounded-lg border border-[#b5ceb5]/20 bg-[#080d0b]/60 py-3 pl-10 pr-11 text-sm text-[#f4f5ef] placeholder:text-[#829084]/70 focus:border-[#527d5b] focus:outline-none"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#829084] transition hover:text-[#d3b77f]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -115,7 +128,7 @@ export default function NovaSenhaPage() {
                   <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#829084]" />
                   <input
                     id="confirmPassword"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
                     value={confirmPassword}
