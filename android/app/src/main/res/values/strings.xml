@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VÉRTICE</string>
+    <string name="title_activity_main">VÉRTICE</string>
+    <string name="package_name">com.vertice.app</string>
+    <string name="custom_url_scheme">com.vertice.app</string>
+</resources>
