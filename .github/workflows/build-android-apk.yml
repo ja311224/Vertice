@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       vercel_url:
-        description: "URL HTTPS do VÉRTICE na Vercel (ex: https://vertice.vercel.app)"
+        description: "URL HTTPS do VÉRTICE na Vercel"
         required: true
+        default: "https://vertice-seven-hazel.vercel.app"
         type: string
 
 jobs:
@@ -28,7 +29,7 @@ jobs:
           java-version: "21"
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: Sincronizar URL da Vercel no projeto Android
         env:
@@ -38,8 +39,9 @@ jobs:
       - name: Compilar APK instalável
         working-directory: android
         run: |
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Publicar APK para download
         uses: actions/upload-artifact@v4

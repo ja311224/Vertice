@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const serverUrl =
-  process.env.CAPACITOR_SERVER_URL || "https://SEU-APP-VERTICE.vercel.app";
+  process.env.CAPACITOR_SERVER_URL || "https://vertice-seven-hazel.vercel.app";
 
 const config: CapacitorConfig = {
   appId: "com.vertice.app",
